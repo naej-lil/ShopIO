@@ -8,7 +8,7 @@ Las specs son la **documentación viva** del comportamiento de ShopIO. Cada arch
 |---|---|---|---|
 | Plataforma | [salud-api](plataforma/salud-api.md) | Endpoint de salud, formato de errores, indicador de estado en la web | Implementada |
 
-**Secciones previstas** (se crean cuando llegue su primera spec): `catalogo/` (productos, categorías, búsqueda), `carrito/`, `pedidos/` (checkout, pagos, envíos), `usuarios/` (registro, sesión, perfil) y `admin/` (backoffice).
+**Secciones previstas** (se crean cuando llegue su primera spec; detalle en [`CONTEXT.md`](../CONTEXT.md) §8): `supermercados/` (adaptadores por cadena y actualización de precios), `catalogo/` (productos, emparejamiento entre cadenas y búsqueda), `comparador/`, `recetas/` (recetas, importación con licencia, raciones), `planificador/` (plan por presupuesto, personas, días y comidas) y `usuarios/` (cuenta, autenticación, preferencias y código postal).
 
 ## Reglas
 

@@ -38,7 +38,7 @@ ShopIO ayuda a hacer la compra de supermercado en España **gastando lo justo y 
 - rango o tope de presupuesto (por ejemplo, 40–60 €);
 - número de personas;
 - número de días;
-- comidas por día (comida, cena…) **[por confirmar]**;
+- comidas que se planifican cada día, elegidas por el usuario entre desayuno, comida, merienda y cena (por defecto, comida y cena);
 - preferencias y restricciones (ver 4.5);
 - supermercado: **todos** (por defecto) o **uno solo** elegido por el usuario.
 
@@ -55,15 +55,15 @@ ShopIO ayuda a hacer la compra de supermercado en España **gastando lo justo y 
 - Recetas que se pueden hacer con la compra propuesta, con raciones escaladas al número de personas.
 - Aprovechar ingredientes entre recetas para no desperdiciar comida (por ejemplo, el pollo del lunes se reutiliza en la ensalada del martes).
 - **Las recetas están en la base de datos propia (Postgres)**, con ingredientes estructurados (producto genérico, cantidad, unidad), raciones, tiempo, dificultad y etiquetas de dieta y alérgenos. El planificador solo elige entre recetas de la base de datos; no se inventan recetas al vuelo.
-- Cómo se llena la base de datos **[por confirmar]**: recetas propias escritas a mano, datasets abiertos con licencia compatible o ambas cosas.
+- **Origen de las recetas:** solo se importan de fuentes con **licencia compatible** con el uso del proyecto (dominio público, CC0, CC BY, CC BY-SA). Cada receta guarda su fuente, su autor, su licencia y la URL original. La app muestra la atribución cuando la licencia la exige, y las recetas derivadas de CC BY-SA mantienen esa licencia. No se importan recetas de webs sin licencia explícita.
 
 ### 4.4 Cuentas de usuario
 Hay cuentas desde el MVP, para que la experiencia sea personalizada.
 - Registro e inicio de sesión.
 - El perfil guarda el tamaño del hogar, el código postal, el supermercado preferido y las preferencias de 4.5, de modo que el planificador ya viene relleno.
 - Se pueden guardar planes y listas de la compra y repetirlos.
-- El código postal importa porque algunas cadenas (Mercadona, por ejemplo) tienen precios y surtido distintos según la zona.
-- Sistema de autenticación **[por confirmar]**: propio en Rust o un servicio externo.
+- **Ubicación:** los precios y el surtido se consultan según el **código postal** del usuario, porque algunas cadenas (Mercadona, por ejemplo) varían por zona. Sin código postal (antes de registrarse o si no lo indica) se usa una zona por defecto y se avisa de que los precios son orientativos.
+- **Autenticación propia en Rust:** contraseñas con hash Argon2id y tokens *bearer* (de acceso de vida corta y de refresco rotatorio). Se usan tokens en lugar de solo cookies para que la futura app nativa use el mismo sistema que la web.
 
 ### 4.5 Preferencias y restricciones alimentarias
 - **Dietas:** vegetariana, vegana, sin gluten y otras que se definan.
@@ -71,6 +71,13 @@ Hay cuentas desde el MVP, para que la experiencia sea personalizada.
 - **Ingredientes excluidos:** los que el usuario no quiere.
 - Son **filtros duros**: una receta que incumpla una restricción nunca se propone.
 - Los alérgenos de una receta se calculan a partir de sus ingredientes, no se escriben a mano. La app muestra un aviso de que el usuario debe revisar siempre el etiquetado del producto.
+
+### 4.6 Plataformas
+- **Ahora:** solo web, adaptable a móvil (mobile first, ver `DESIGN.md`).
+- **Futuro:** app nativa. Esto condiciona la arquitectura desde hoy:
+  - toda la lógica de negocio (planificador, comparador, recetas) vive en la **API de Rust**; el frontend solo presenta los datos;
+  - la API es un contrato estable y versionado (`/api/...` con tipos generados), utilizable por cualquier cliente;
+  - la autenticación usa tokens, no depende solo de cookies del navegador.
 
 ## 5. Flujo principal
 
@@ -127,19 +134,22 @@ Es la pieza más delicada del proyecto.
 | ¿Uno o varios supermercados? | Varios por defecto, con opción de elegir uno solo | 2026-12-21 |
 | ¿Cuentas de usuario en el MVP? | Sí, para personalizar la experiencia | 2026-12-21 |
 | ¿Preferencias y restricciones? | Sí: dietas, 14 alérgenos UE e ingredientes excluidos | 2026-12-21 |
+| ¿Cómo se llena la base de datos de recetas? | Solo fuentes con licencia compatible, guardando la atribución | 2026-12-21 |
+| ¿Sistema de autenticación? | Propio en Rust (Argon2id + tokens bearer) | 2026-12-21 |
+| ¿Se tiene en cuenta la ubicación? | Sí, por código postal | 2026-12-21 |
+| ¿Comidas por día configurables? | Sí, el usuario elige cuáles | 2026-12-21 |
+| ¿Plataformas? | Web ahora; app nativa en el futuro | 2026-12-21 |
 
 ### Pendientes
 | Pregunta | Opciones |
 |---|---|
-| ¿Cómo se llena la base de datos de recetas? | A mano / datasets abiertos con licencia / mixto |
-| ¿Sistema de autenticación? | Propio en Rust (sesiones o JWT) / servicio externo |
-| ¿Se tiene en cuenta la ubicación? | Código postal / precios nacionales |
-| ¿Comidas por día configurables? | Solo comida y cena / elegibles por el usuario |
-| ¿Solo web, o también móvil? | Web responsive / PWA / app nativa |
 | ¿Términos de uso de las cadenas? | Revisarlos por cadena antes de implementar cada adaptador |
+| ¿Qué datasets de recetas concretos? | Elegirlos en la spec `recetas/importacion` verificando su licencia |
+| ¿Tecnología de la app nativa? | Decidir cuando llegue (React Native, Tauri Mobile, nativa…) |
 
 ## Historial
 | Fecha | Cambio |
 |---|---|
 | 2026-12-21 | Versión inicial a partir de la descripción del proyecto |
 | 2026-12-21 | Decisiones del MVP: cadenas, recetas en BD, modo un solo supermercado, cuentas y preferencias |
+| 2026-12-21 | Licencias de recetas, autenticación propia, código postal, comidas elegibles y plataformas |

@@ -31,6 +31,8 @@ cargo test -p api models::health        # tests unitarios de un módulo
 
 ## Arquitectura MVC
 
+Toda la lógica de negocio (planificador, comparador, recetas, alérgenos) vive en la API de Rust. El frontend web solo presenta los datos, porque en el futuro habrá una app nativa que consumirá la misma API. La autenticación usa tokens bearer, no solo cookies.
+
 ### Backend (`apps/api/src`)
 - `models/`: dominio, reglas de negocio y acceso a datos con SQLx. Es la única capa que toca la BD.
 - `views/`: structs `Serialize` que salen por HTTP. Todas derivan `ts_rs::TS` con `#[ts(export)]`. Nunca se serializa un modelo directamente: se usa `impl From<Model> for View`.
