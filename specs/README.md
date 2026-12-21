@@ -7,6 +7,7 @@ Las specs son la **documentación viva** del comportamiento de ShopIO. Cada arch
 | Sección | Spec | Qué cubre | Estado |
 |---|---|---|---|
 | Plataforma | [salud-api](plataforma/salud-api.md) | Endpoint de salud, formato de errores, indicador de estado en la web | Implementada |
+| Plataforma | [despliegue](plataforma/despliegue.md) | Imagen Docker única, Coolify, migraciones al arrancar | Implementada |
 
 **Secciones previstas** (se crean cuando llegue su primera spec; detalle en [`CONTEXT.md`](../CONTEXT.md) §8): `supermercados/` (adaptadores por cadena y actualización de precios), `catalogo/` (productos, emparejamiento entre cadenas y búsqueda), `comparador/`, `recetas/` (recetas, importación con licencia, raciones), `planificador/` (plan por presupuesto, personas, días y comidas) y `usuarios/` (cuenta, autenticación, preferencias y código postal).
 

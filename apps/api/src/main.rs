@@ -10,6 +10,7 @@ async fn main() -> anyhow::Result<()> {
 
     let config = Config::from_env()?;
     let state = AppState::new(&config)?;
+    sqlx::migrate!("./migrations").run(&state.db).await?;
     let listener = tokio::net::TcpListener::bind(config.addr()).await?;
 
     tracing::info!("API escuchando en http://{}", listener.local_addr()?);

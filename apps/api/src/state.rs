@@ -1,3 +1,5 @@
+use std::path::{Path, PathBuf};
+
 use sqlx::{PgPool, postgres::PgPoolOptions};
 
 use crate::config::Config;
@@ -7,6 +9,8 @@ use crate::config::Config;
 pub struct AppState {
     pub db: PgPool,
     pub cors_origin: String,
+    /// Carpeta con la web compilada (`apps/web/dist`). En producción la API la sirve.
+    pub static_dir: Option<PathBuf>,
 }
 
 impl AppState {
@@ -20,6 +24,7 @@ impl AppState {
                 .max_connections(10)
                 .connect_lazy(&config.database_url)?,
             cors_origin: config.cors_origin.clone(),
+            static_dir: config.static_dir.clone(),
         })
     }
 
@@ -34,6 +39,13 @@ impl AppState {
                 .connect_lazy("postgres://localhost/shopio_test")
                 .expect("URL de test válida"),
             cors_origin: "http://localhost:4321".into(),
+            static_dir: None,
         }
+    }
+
+    #[must_use]
+    pub fn with_static_dir(mut self, dir: &Path) -> Self {
+        self.static_dir = Some(dir.to_path_buf());
+        self
     }
 }
