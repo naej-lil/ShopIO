@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../views/layouts/BaseLayout.astro';
+import HealthStatus from '../views/components/HealthStatus';
+---
+
+<BaseLayout title="Inicio">
+  <main class="mx-auto flex max-w-3xl flex-col items-start gap-4 p-8">
+    <h1 class="text-4xl font-bold tracking-tight">ShopIO</h1>
+    <HealthStatus client:load />
+  </main>
+</BaseLayout>

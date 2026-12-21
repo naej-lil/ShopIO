@@ -1,0 +1,23 @@
+# ShopIO
+
+Monorepo: frontend Astro + React + Tailwind (TypeScript) y API en Rust (Axum + SQLx + PostgreSQL), con arquitectura MVC en ambos lados.
+
+## Requisitos
+
+Node ≥ 22, pnpm 12, Rust stable, Docker.
+
+## Puesta en marcha
+
+```sh
+cp .env.example .env
+docker compose up -d db
+pnpm install
+pnpm dev:api   # http://localhost:8080/api/health
+pnpm dev:web   # http://localhost:4321
+```
+
+## Flujo de trabajo
+
+SDD + TDD: toda funcionalidad empieza con una spec en `specs/` (ver `specs/README.md`), después tests en rojo y luego la implementación.
+
+Ramas: `main` (producción) ← `dev` (integración) ← `feat/NNN-…`, `fix/…`. Siempre se trabaja desde `dev`, mediante PR y con el CI en verde.

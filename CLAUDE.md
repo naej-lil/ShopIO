@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+ShopIO es un monorepo: `apps/web` (Astro + React + Tailwind v4, TypeScript) y `apps/api` (Rust, Axum + SQLx + PostgreSQL). Responde al usuario en español.
+
+## Comandos
+
+Desde la raíz:
+
+```sh
+docker compose up -d db        # Postgres local (credenciales en .env.example)
+pnpm dev:api                   # API en :8080 (necesita .env con DATABASE_URL)
+pnpm dev:web                   # Astro en :4321
+pnpm test                      # Vitest + cargo test
+pnpm lint                      # ESLint + Prettier + rustfmt + clippy (-D warnings)
+pnpm types:gen                 # Regenera los tipos TS desde las vistas de Rust
+```
+
+Frontend (`cd apps/web`): `pnpm test`, `pnpm test:e2e` (Playwright, compila y sirve con `astro preview --ignore-lock`), `pnpm typecheck` (`astro check`), `pnpm format`.
+
+Un solo test:
+
+```sh
+pnpm --filter web exec vitest run src/views/components/HealthBadge.test.tsx -t "CA3"
+cargo test -p api --test health get_health_returns_ok_and_version
+cargo test -p api models::health        # tests unitarios de un módulo
+```
+
+## Arquitectura MVC
+
+### Backend (`apps/api/src`)
+- `models/`: dominio, reglas de negocio y acceso a datos con SQLx. Es la única capa que toca la BD.
+- `views/`: structs `Serialize` que salen por HTTP. Todas derivan `ts_rs::TS` con `#[ts(export)]`. Nunca se serializa un modelo directamente: se usa `impl From<Model> for View`.
+- `controllers/`: handlers de Axum finos. Extraen la entrada, llaman al modelo y devuelven `Json<View>` o `AppResult<…>`.
+- `routes.rs`: único sitio donde se registran rutas (todo bajo `/api`). Las rutas desconocidas devuelven `AppError::NotFound`.
+- `error.rs`: `AppError` → `ErrorView { error, message }` con su código HTTP. Los errores 5xx no filtran detalles.
+- `state.rs`: `AppState` con el `PgPool` (`connect_lazy`, así que los tests sin BD usan `AppState::for_tests()`).
+- Los tests de integración de `apps/api/tests/` llaman a `api::app(state)` con `tower::ServiceExt::oneshot`, sin abrir sockets.
+- Migraciones en `apps/api/migrations/` (sqlx). El CI usa `SQLX_OFFLINE=true`: tras añadir consultas con `query!`, ejecuta `cargo sqlx prepare --workspace` y commitea `.sqlx/`.
+
+### Contrato compartido Rust → TS
+`.cargo/config.toml` fija `TS_RS_EXPORT_DIR`, de modo que `cargo test` escribe los tipos en `apps/web/src/models/generated/`. Esos archivos se generan y se commitean, pero no se editan a mano. El CI falla si quedan desactualizados.
+
+### Frontend (`apps/web/src`)
+- `models/`: tipos generados y acceso a la API. `models/api.ts` (`request<T>`, `ApiError`, `PUBLIC_API_URL`) es el único cliente HTTP.
+- `controllers/`: hooks de React (`useX`) que llaman a los modelos y exponen un estado discriminado (`{ kind: … }`).
+- `views/components/`: componentes React puros que reciben estado por props. `views/layouts/`: layouts Astro.
+- `pages/`: rutas de Astro, que actúan como vistas de página. Montan islas (`client:load`) que conectan el controlador con la vista.
+- ESLint prohíbe importar modelos desde `src/views/**`: las vistas siempre pasan por un controlador.
+
+## Flujo de trabajo (obligatorio)
+
+- **SDD**: antes de escribir código, crea `specs/NNN-nombre/` con `spec.md` (criterios de aceptación CA1…), `plan.md` (contrato y capas MVC) y `tasks.md`, copiando `specs/_template/`. Usa `specs/001-health-check/` como ejemplo de referencia.
+- **TDD**: escribe primero el test, comprueba que falla y solo después implementa. Cada CA debe rastrearse hasta un test (la tabla del plan.md y comentarios `// Spec NNN — CAx` en los tests).
+- **Ramas**: `main` (producción) solo recibe PRs desde `dev`, y el CI lo comprueba. El trabajo se hace en `feat/NNN-…` o `fix/…`, creadas desde `dev`, y vuelve a `dev` mediante PR. No se hace commit directo en `main` ni en `dev`.
+- El CI (`.github/workflows/ci.yml`) debe pasar: fmt, clippy pedantic `-D warnings`, cargo test, sincronía de tipos, lint, typecheck, Vitest con coverage y Playwright.
+
+## Particularidades
+
+- TypeScript está fijado en `^6`: typescript-eslint y `astro check` todavía no soportan TS 7.
+- Astro detecta agentes de IA y lanza `astro dev`/`preview` en segundo plano. Gestiónalo con `astro dev stop|status|logs`, o usa `--ignore-lock` para ejecutarlo en primer plano.
+- Tailwind v4 se configura en CSS (`src/styles/global.css`), sin `tailwind.config`.
+- `.env` contiene secretos: no lo leas ni lo modifiques. Documenta las variables nuevas en `.env.example`.

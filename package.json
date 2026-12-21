@@ -1,0 +1,14 @@
+{
+  "name": "shopio",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.4.1",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:api": "cargo run -p api",
+    "build": "pnpm --filter web build && cargo build -p api --release",
+    "test": "pnpm --filter web test && cargo test --workspace",
+    "lint": "pnpm --filter web lint && cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings",
+    "types:gen": "cargo test -p api export_bindings"
+  }
+}
