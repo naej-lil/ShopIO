@@ -1,11 +1,98 @@
 ---
 import BaseLayout from '../views/layouts/BaseLayout.astro';
-import HealthStatus from '../views/components/HealthStatus';
+import { Icon } from '../views/components/ui/Icon';
+
+const steps = [
+  {
+    icon: 'wallet',
+    title: 'Dinos tu presupuesto',
+    text: 'Cuánto quieres gastar, para cuántas personas y cuántos días.',
+  },
+  {
+    icon: 'chef-hat',
+    title: 'Te proponemos un menú',
+    text: 'Recetas caseras y sencillas que encajan con lo que comes.',
+  },
+  {
+    icon: 'shopping-cart',
+    title: 'Compra donde sea más barato',
+    text: 'Tu lista de la compra con el mejor precio de cada súper.',
+  },
+];
 ---
 
-<BaseLayout title="Inicio">
-  <main class="mx-auto flex max-w-3xl flex-col items-start gap-4 p-8">
-    <h1 class="text-4xl font-bold tracking-tight">ShopIO</h1>
-    <HealthStatus client:load />
-  </main>
+<BaseLayout title="Haz la compra gastando menos">
+  <section class="flex flex-col gap-3 pt-2">
+    <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Haz la compra <span class="text-primary">gastando menos</span>
+    </h1>
+    <p class="max-w-2xl text-lg text-fg-muted">
+      Compara precios de Mercadona, Carrefour y Dia y organiza las comidas de la semana con el
+      dinero que tienes.
+    </p>
+  </section>
+
+  <section aria-label="¿Qué quieres hacer?" class="grid gap-4 sm:grid-cols-2">
+    <a
+      href="/planificar"
+      class="group flex flex-col gap-3 rounded-card bg-primary p-6 text-on-primary shadow-card hover:bg-primary-hover"
+    >
+      <span class="inline-flex size-14 items-center justify-center rounded-full bg-surface text-primary">
+        <Icon name="calendar-days" size={30} />
+      </span>
+      <span class="text-2xl font-extrabold">Planificar mi semana</span>
+      <span class="text-lg opacity-90">Menú, lista de la compra y cuánto te vas a gastar.</span>
+      <span class="mt-2 inline-flex items-center gap-2 font-bold">
+        Empezar <Icon name="calendar-days" size={18} />
+      </span>
+    </a>
+    <a
+      href="/comparar"
+      class="group flex flex-col gap-3 rounded-card bg-surface p-6 shadow-card ring-2 ring-transparent hover:ring-primary"
+    >
+      <span class="inline-flex size-14 items-center justify-center rounded-full bg-accent text-on-accent">
+        <Icon name="tag" size={30} />
+      </span>
+      <span class="text-2xl font-extrabold">Comparar precios</span>
+      <span class="text-lg text-fg-muted">
+        Busca un producto y mira en qué súper está más barato.
+      </span>
+      <span class="mt-2 inline-flex items-center gap-2 font-bold text-primary">
+        Buscar <Icon name="search" size={18} />
+      </span>
+    </a>
+  </section>
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-xl font-bold">Así de fácil</h2>
+    <ol class="grid gap-4 sm:grid-cols-3">
+      {steps.map((step, index) => (
+        <li class="flex flex-col gap-2 rounded-card bg-surface p-5 shadow-card">
+          <span class="flex items-center gap-3">
+            <span class="inline-flex size-9 items-center justify-center rounded-full bg-primary font-extrabold text-on-primary">
+              {index + 1}
+            </span>
+            <Icon name={step.icon} size={24} className="text-primary" />
+          </span>
+          <span class="text-lg font-bold">{step.title}</span>
+          <span class="text-fg-muted">{step.text}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="flex flex-col items-start gap-3 rounded-card bg-accent-soft p-6">
+    <h2 class="flex items-center gap-2 text-xl font-bold">
+      <Icon name="chef-hat" size={24} className="text-primary" /> ¿Sin ideas para cocinar?
+    </h2>
+    <p class="text-fg-muted">
+      Recetas caseras, baratas y fáciles, con la cantidad justa para tu casa.
+    </p>
+    <a
+      href="/recetas"
+      class="inline-flex min-h-12 items-center gap-2 rounded-2xl border-2 border-primary bg-surface px-5 font-bold text-primary hover:bg-primary-soft"
+    >
+      Ver recetas
+    </a>
+  </section>
 </BaseLayout>

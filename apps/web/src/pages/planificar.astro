@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../views/layouts/BaseLayout.astro';
+import PlannerWizard from '../views/components/PlannerWizard';
+---
+
+<BaseLayout title="Planificar mi semana">
+  <header class="flex flex-col gap-1">
+    <h1 class="text-2xl font-extrabold sm:text-3xl">Vamos a planificar tu semana</h1>
+    <p class="text-fg-muted">Tres preguntas y tendrás tu menú y tu lista de la compra.</p>
+  </header>
+  <PlannerWizard client:load />
+</BaseLayout>

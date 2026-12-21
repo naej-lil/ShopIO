@@ -1,12 +1,22 @@
 ---
 import BaseLayout from '../views/layouts/BaseLayout.astro';
+import { Icon } from '../views/components/ui/Icon';
 ---
 
 <BaseLayout title="Página no encontrada">
-  <main class="mx-auto flex max-w-3xl flex-col items-start gap-4 p-8">
-    <h1 class="text-3xl font-bold tracking-tight">Esta página no existe</h1>
-    <a href="/" class="text-primary underline">
+  <section class="flex flex-col items-center gap-4 py-10 text-center">
+    <span class="inline-flex size-20 items-center justify-center rounded-full bg-primary-soft text-primary">
+      <Icon name="search-x" size={40} />
+    </span>
+    <h1 class="text-2xl font-extrabold sm:text-3xl">Esta página no existe</h1>
+    <p class="text-fg-muted">
+      Puede que el enlace esté mal escrito o que la página se haya movido.
+    </p>
+    <a
+      href="/"
+      class="inline-flex min-h-12 items-center rounded-2xl bg-primary px-5 font-bold text-on-primary"
+    >
       Volver al inicio
     </a>
-  </main>
+  </section>
 </BaseLayout>

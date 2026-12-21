@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../views/layouts/BaseLayout.astro';
+import RecipeDetail from '../views/components/RecipeDetail';
+---
+
+<BaseLayout title="Receta">
+  <RecipeDetail client:only="react" />
+</BaseLayout>

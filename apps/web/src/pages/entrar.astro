@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../views/layouts/BaseLayout.astro';
+import AuthForm from '../views/components/AuthForm';
+---
+
+<BaseLayout title="Entrar">
+  <header class="flex flex-col items-center gap-1 text-center">
+    <h1 class="text-2xl font-extrabold sm:text-3xl">¡Hola de nuevo!</h1>
+    <p class="text-fg-muted">Entra para ver tus planes y tus preferencias.</p>
+  </header>
+  <AuthForm mode="login" client:load />
+</BaseLayout>

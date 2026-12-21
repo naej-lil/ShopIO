@@ -109,8 +109,9 @@ Un componente nuevo se documenta aquí en el mismo commit en que se crea.
 |---|---|
 | **Button** | `primary` (relleno verde), `secondary` (borde), `ghost` (solo texto). Alto mínimo 48 px, `rounded-2xl`, `font-bold`. Siempre empieza por un verbo. |
 | **Icon** | Envoltorio de Lucide por nombre (sección 4). |
+| **IconBubble** | Icono dentro de un círculo `primary-soft` (o `accent-soft`), 48 px o 64 px. Es el "avatar" de productos y recetas. |
 | **Card** | `bg-surface rounded-card shadow-card`. Contenedor de casi todo. |
-| **Chip** | Opción conmutable (`aria-pressed`). Inactivo: borde. Activo: `primary-soft` con borde `primary` y ✓. Se usa en dietas, comidas y categorías. |
+| **Chip** | Opción conmutable (`aria-pressed`). Inactivo: borde. Activo: `primary-soft` con borde `primary` e icono `circle-check`. Se usa en dietas, comidas y categorías. |
 | **Stepper** | Número con botones − y + de 48 px (personas, días). Texto grande en el centro. |
 | **TextField** | Etiqueta siempre visible encima (nunca solo placeholder), `rounded-2xl`, alto 48 px, error debajo en `danger`. |
 | **Badge** | Píldora pequeña de estado (ver la paleta de estados). `role="status"` si anuncia un cambio. |
@@ -118,6 +119,7 @@ Un componente nuevo se documenta aquí en el mismo commit en que se crea.
 | **Price** | Formatea céntimos a `1,25 €` (formato español). Variante grande para totales. |
 | **Notice** | Aviso en caja (`warning-soft`/`neutral-soft`) con icono. Se usa para "precios de ejemplo". |
 | **EmptyState** | Icono grande en círculo suave + frase + acción. Ninguna lista vacía se queda en blanco. |
+| **Skeleton** | Bloques `surface-muted` con pulso (sin animación si `prefers-reduced-motion`). `SkeletonList` lleva `role="status"` con texto para lectores de pantalla. |
 
 ### De producto
 | Componente | Descripción |
@@ -125,7 +127,11 @@ Un componente nuevo se documenta aquí en el mismo commit en que se crea.
 | **ProductCard** | Icono + nombre + lista de precios por supermercado ordenada. La fila más barata lleva fondo `accent-soft` y la etiqueta "Más barato" (`accent`). Muestra también el precio por kilo/litro. |
 | **RecipeCard** | Icono grande, nombre, minutos y dificultad, y etiquetas de dieta. |
 | **PlanSummary** | Total grande, coste por persona y día, estado del presupuesto y ahorro. |
-| **ShoppingList** | Lista agrupada por supermercado, con casillas para ir marcando lo comprado. |
+| **ShoppingList** | Lista agrupada por supermercado, con casillas para ir marcando lo comprado. Al final, los básicos que hay que tener en casa. |
+| **PlanMenu** | Tarjeta por día con sus comidas; cada receta enlaza a su ficha con las personas del plan. |
+| **StoreComparison** | Total si se compra todo en cada cadena, o los productos que le faltan. |
+| **PlannerWizard** | Asistente de 3 pasos con barra de progreso ("Paso N de 3"): presupuesto y personas → comidas y preferencias → supermercado. |
+| **DemoNotice** | `Notice` de aviso mientras los precios sean de ejemplo. Va en el layout, encima de todo el contenido. |
 | **HealthBadge** | Estado de la API (página técnica). |
 
 ## 7. Interacción y accesibilidad
@@ -160,3 +166,4 @@ Un componente nuevo se documenta aquí en el mismo commit en que se crea.
 | 2026-12-21 | Versión inicial: tokens de color y tipografía, Badge de estado |
 | 2026-12-21 | Identidad amigable y familiar: público objetivo, verde albahaca + acento amarillo, fondo crema, Nunito, navegación inferior y catálogo de componentes |
 | 2026-12-21 | Iconos SVG de Lucide en lugar de emojis |
+| 2026-12-21 | Primera interfaz completa: IconBubble, Skeleton, PlanMenu, StoreComparison, PlannerWizard y DemoNotice |

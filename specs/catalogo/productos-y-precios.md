@@ -47,6 +47,7 @@ Modelo de datos con el que trabaja todo ShopIO: supermercados, categorías, **pr
 | Criterio | Test |
 |---|---|
 | CA1, CA2, CA4 | `apps/api/tests/catalog.rs` |
+| CA4 (aviso en la web) | `e2e/planner.spec.ts` |
 | CA3 | `models::catalog::tests` |
 | CA5 | `models::planner::tests::pantry_items_do_not_count` |
 

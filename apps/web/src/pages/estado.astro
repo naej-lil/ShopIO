@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../views/layouts/BaseLayout.astro';
+import HealthStatus from '../views/components/HealthStatus';
+---
+
+<BaseLayout title="Estado del servicio">
+  <h1 class="text-2xl font-extrabold">Estado del servicio</h1>
+  <HealthStatus client:load />
+</BaseLayout>

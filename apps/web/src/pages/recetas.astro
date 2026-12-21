@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../views/layouts/BaseLayout.astro';
+import RecipesPage from '../views/components/RecipesPage';
+---
+
+<BaseLayout title="Recetas">
+  <header class="flex flex-col gap-1">
+    <h1 class="text-2xl font-extrabold sm:text-3xl">Recetas caseras</h1>
+    <p class="text-fg-muted">Fáciles, baratas y con la cantidad justa para tu casa.</p>
+  </header>
+  <RecipesPage client:load />
+</BaseLayout>

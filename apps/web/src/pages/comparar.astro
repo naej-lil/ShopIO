@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../views/layouts/BaseLayout.astro';
+import ComparePage from '../views/components/ComparePage';
+---
+
+<BaseLayout title="Comparar precios">
+  <header class="flex flex-col gap-1">
+    <h1 class="text-2xl font-extrabold sm:text-3xl">Comparar precios</h1>
+    <p class="text-fg-muted">Busca un producto y mira dónde está más barato.</p>
+  </header>
+  <ComparePage client:load />
+</BaseLayout>
