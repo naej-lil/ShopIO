@@ -1,4 +1,4 @@
-// Spec 001 — CA3, CA4
+// Spec plataforma/salud-api — CA3, CA4
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { HealthBadge } from './HealthBadge';

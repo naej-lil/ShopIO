@@ -1,4 +1,4 @@
-// Spec 001 — CA3/CA4 extremo a extremo (la API se simula a nivel de red).
+// Spec plataforma/salud-api — CA3/CA4 extremo a extremo (la API se simula a nivel de red).
 import { expect, test } from '@playwright/test';
 
 test('muestra la versión cuando la API responde', async ({ page }) => {
