@@ -20,6 +20,6 @@ pnpm dev:web   # http://localhost:4321
 
 ## Flujo de trabajo
 
-SDD + TDD: toda funcionalidad empieza con una spec en `specs/` (ver `specs/README.md`), después tests en rojo y luego la implementación.
+SDD + TDD: el comportamiento está documentado por secciones en [`specs/`](specs/README.md) y el diseño visual en [`DESIGN.md`](DESIGN.md). Cada cambio empieza leyendo y actualizando la spec relacionada, después tests en rojo y luego la implementación.
 
 Ramas: `main` (producción) ← `dev` (integración) ← `feat/NNN-…`, `fix/…`. Siempre se trabaja desde `dev`, mediante PR y con el CI en verde.

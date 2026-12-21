@@ -1,9 +1,9 @@
 import type { HealthState } from '../../controllers/useHealth';
 
 const styles: Record<HealthState['kind'], string> = {
-  loading: 'bg-slate-100 text-slate-600',
-  up: 'bg-emerald-100 text-emerald-800',
-  down: 'bg-red-100 text-red-800',
+  loading: 'bg-neutral-soft text-neutral',
+  up: 'bg-success-soft text-success',
+  down: 'bg-danger-soft text-danger',
 };
 
 /** Vista pura: solo pinta el estado que recibe. */

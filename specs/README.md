@@ -1,17 +1,44 @@
-# Specs (Spec-Driven Development)
+# Specs de ShopIO
 
-Toda funcionalidad empieza aquí, **antes** de escribir código.
+Las specs son la **documentación viva** del comportamiento de ShopIO. Cada archivo describe cómo funciona **hoy** una capacidad del producto. Están pensadas para que las lean tanto personas como Claude.
 
-## Flujo
+## Índice
 
-1. Crear `specs/NNN-nombre-corto/` copiando `specs/_template/`.
-2. `spec.md` — QUÉ y POR QUÉ: historias de usuario y criterios de aceptación (Given/When/Then). Sin detalles de implementación.
-3. `plan.md` — CÓMO: capas MVC afectadas, contrato HTTP, cambios de BD/migraciones, tipos compartidos.
-4. `tasks.md` — tareas pequeñas y ordenadas. Cada una empieza por un test que falla (TDD: rojo → verde → refactor).
-5. La spec se revisa en la PR junto al código. Si la implementación cambia el contrato, se actualiza la spec en la misma PR.
+| Sección | Spec | Qué cubre | Estado |
+|---|---|---|---|
+| Plataforma | [salud-api](plataforma/salud-api.md) | Endpoint de salud, formato de errores, indicador de estado en la web | Implementada |
 
-## Convenciones
+**Secciones previstas** (se crean cuando llegue su primera spec): `catalogo/` (productos, categorías, búsqueda), `carrito/`, `pedidos/` (checkout, pagos, envíos), `usuarios/` (registro, sesión, perfil) y `admin/` (backoffice).
 
-- Numeración secuencial de 3 dígitos (`001`, `002`…). La rama se llama `feat/NNN-nombre-corto`.
-- Cada criterio de aceptación debe poder rastrearse hasta al menos un test.
-- Estado en la cabecera de `spec.md`: `Borrador` → `Aprobada` → `Implementada`.
+## Reglas
+
+### 1. Leer antes de escribir
+Antes de tocar código, lee la spec de la capacidad afectada y las de su sección. Si el cambio contradice algo que dice la spec, se resuelve **antes** de implementar: o se ajusta la spec o se descarta el cambio.
+
+### 2. Editar antes que crear
+Cada spec corresponde a una **capacidad**, no a una tarea. Ampliaciones, correcciones y ajustes se hacen **editando la spec existente**: se añaden o modifican criterios de aceptación y se anota el cambio en su *Historial*.
+
+Solo se crea una spec nueva si se cumplen las tres condiciones:
+- es una capacidad que un usuario u operador reconocería como algo distinto (por ejemplo, "carrito" frente a "catálogo");
+- no encaja en ninguna spec existente sin desvirtuarla;
+- va a tener sus propios criterios de aceptación, no uno o dos sueltos.
+
+Si una spec crece demasiado (más de unos 15 criterios), se divide en dos dentro de la misma sección y se actualiza el índice.
+
+### 3. Orden y nombres
+- `specs/<sección>/<capacidad>.md`, en minúsculas, con guiones y en español. Ejemplo: `catalogo/busqueda.md`.
+- Toda spec aparece en el índice de este archivo.
+- Los criterios se numeran `CA1`, `CA2`… y **nunca se renumeran**. Si un criterio se elimina, se marca ~~tachado~~ con la fecha, para que los tests y PRs antiguos sigan teniendo sentido.
+- Para referirse a un criterio se usa `<sección>/<capacidad>#CAn`. Ejemplo: `plataforma/salud-api#CA3`.
+
+### 4. Ciclo de cambio
+1. Leer la spec (regla 1) y editarla o crearla. Estado: `En cambio`.
+2. TDD: test en rojo → implementación → verde → refactor. Cada test lleva un comentario con el criterio que cubre.
+3. Actualizar la tabla de trazabilidad y el *Historial*. Estado: `Implementada`.
+4. La spec va en la misma PR que el código.
+
+Ramas: `feat/<sección>-<capacidad>`, `fix/<sección>-<capacidad>`, `docs/…`.
+
+## Plantilla
+
+Copia [`_plantilla.md`](_plantilla.md).

@@ -53,9 +53,13 @@ cargo test -p api models::health        # tests unitarios de un módulo
 
 ## Flujo de trabajo (obligatorio)
 
-- **SDD**: antes de escribir código, crea `specs/NNN-nombre/` con `spec.md` (criterios de aceptación CA1…), `plan.md` (contrato y capas MVC) y `tasks.md`, copiando `specs/_template/`. Usa `specs/001-health-check/` como ejemplo de referencia.
-- **TDD**: escribe primero el test, comprueba que falla y solo después implementa. Cada CA debe rastrearse hasta un test (la tabla del plan.md y comentarios `// Spec NNN — CAx` en los tests).
-- **Ramas**: `main` (producción) solo recibe PRs desde `dev`, y el CI lo comprueba. El trabajo se hace en `feat/NNN-…` o `fix/…`, creadas desde `dev`, y vuelve a `dev` mediante PR. No se hace commit directo en `main` ni en `dev`.
+Las reglas completas están en `specs/README.md`. Lo esencial:
+
+- **Lee antes de escribir**: antes de implementar o modificar cualquier cosa, lee en el índice de `specs/README.md` la spec relacionada y las de su sección. Si el cambio toca la interfaz, lee también `DESIGN.md`. Si la petición contradice una spec, señálalo al usuario antes de escribir código.
+- **Edita antes que crear**: las specs son documentación viva por capacidad (`specs/<sección>/<capacidad>.md`), no por tarea. Una ampliación o corrección se hace editando la spec existente: añade criterios `CAn` (nunca renumeres; los eliminados se tachan) y una fila en *Historial*. Solo se crea una spec nueva para una capacidad realmente distinta, y en ese caso se añade al índice. Usa `specs/plataforma/salud-api.md` como ejemplo.
+- **TDD**: escribe primero el test, comprueba que falla y solo después implementa. Cada test lleva un comentario `// Spec <sección>/<capacidad> — CAn`, y la tabla *Trazabilidad* de la spec enlaza cada criterio con sus tests.
+- **Diseño**: `DESIGN.md` es la fuente de verdad visual. Los componentes usan solo los tokens semánticos de `apps/web/src/styles/global.css` (`bg-primary`, `text-fg-muted`, `bg-success-soft`…), nunca colores de la paleta. Un componente o token nuevo se documenta en `DESIGN.md` en la misma PR.
+- **Ramas**: `main` (producción) solo recibe PRs desde `dev`, y el CI lo comprueba. El trabajo se hace en `feat/<sección>-<capacidad>`, `fix/…` o `docs/…`, creadas desde `dev` (la rama por defecto en GitHub), y vuelve a `dev` mediante PR con `gh pr create`. No se hace commit directo en `main` ni en `dev`. GitHub no aplica protección de ramas (repo privado con plan gratuito), así que esta regla depende de ti.
 - El CI (`.github/workflows/ci.yml`) debe pasar: fmt, clippy pedantic `-D warnings`, cargo test, sincronía de tipos, lint, typecheck, Vitest con coverage y Playwright.
 
 ## Particularidades
