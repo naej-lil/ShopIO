@@ -4,11 +4,15 @@
   "type": "module",
   "packageManager": "pnpm@12.4.1",
   "scripts": {
-    "dev:web": "pnpm --filter web dev",
-    "dev:api": "cargo run -p api",
+    "dev": "docker compose up -d db && concurrently -k -n api,web -c blue,green \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:web": "pnpm --filter web exec astro dev --ignore-lock",
+    "dev:api": "if command -v cargo-watch >/dev/null; then cargo watch -q -w apps/api -x 'run -p api'; else cargo run -p api; fi",
     "build": "pnpm --filter web build && cargo build -p api --release",
     "test": "pnpm --filter web test && cargo test --workspace",
     "lint": "pnpm --filter web lint && cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings",
     "types:gen": "cargo test -p api export_bindings"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

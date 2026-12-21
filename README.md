@@ -14,8 +14,7 @@ Node ≥ 22, pnpm 12, Rust stable, Docker.
 cp .env.example .env
 docker compose up -d db
 pnpm install
-pnpm dev:api   # http://localhost:8080/api/health
-pnpm dev:web   # http://localhost:4321
+pnpm dev       # BD + API (http://localhost:8080) + web (http://localhost:4321)
 ```
 
 ## Flujo de trabajo

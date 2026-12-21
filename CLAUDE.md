@@ -12,8 +12,9 @@ Desde la raíz:
 
 ```sh
 docker compose up -d db        # Postgres local (credenciales en .env.example)
-pnpm dev:api                   # API en :8080 (necesita .env con DATABASE_URL)
-pnpm dev:web                   # Astro en :4321
+pnpm dev                       # BD + API (:8080) + web (:4321) a la vez, con recarga en caliente
+pnpm dev:api                   # Solo la API (DATABASE_URL sale de .cargo/config.toml; con cargo-watch se recompila sola)
+pnpm dev:web                   # Solo Astro (con --ignore-lock para que no se vaya a segundo plano)
 pnpm test                      # Vitest + cargo test
 pnpm lint                      # ESLint + Prettier + rustfmt + clippy (-D warnings)
 pnpm types:gen                 # Regenera los tipos TS desde las vistas de Rust
