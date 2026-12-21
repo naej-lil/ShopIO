@@ -3,118 +3,160 @@
 Fuente de verdad del diseño visual y de interacción de ShopIO. Si algo de la interfaz cambia, se cambia **primero aquí** y después en el código.
 
 - Los tokens están implementados en [`apps/web/src/styles/global.css`](apps/web/src/styles/global.css) (bloque `@theme` de Tailwind v4). Los nombres de este documento y los del CSS son los mismos.
-- Los componentes viven en `apps/web/src/views/components/`.
+- Los componentes viven en `apps/web/src/views/components/`. Los básicos y reutilizables están en `views/components/ui/`.
 - El comportamiento funcional (qué hace cada pantalla) está en [`specs/`](specs/README.md). Este documento define solo **cómo se ve y cómo se usa**.
-
-> **Estado:** propuesta inicial. Los colores de marca y la tipografía están pendientes de decidir (ver [Decisiones abiertas](#decisiones-abiertas)).
 
 ---
 
+## 0. Para quién diseñamos
+
+ShopIO lo usan **adolescentes que empiezan a hacer la compra, amas y amos de casa y cualquier familia** que quiera gastar menos. Muchos no son expertos en tecnología y lo usarán desde el móvil, a menudo con prisa o con una mano ocupada.
+
+Por eso la interfaz tiene que sentirse como **una ayuda de confianza**, no como una herramienta técnica:
+
+- **Familiar:** patrones que ya conocen de las apps que usan a diario (barra inferior, tarjetas, botones grandes).
+- **Amigable:** colores cálidos, esquinas redondeadas, iconos claros de comida y un tono cercano, como el de un vecino que te da un consejo.
+- **Sencilla:** una decisión por pantalla, sin jerga ("precio por kilo", no "precio unitario normalizado"), con valores por defecto sensatos para que se pueda avanzar sin pensar.
+
 ## 1. Principios
 
-1. **Claridad antes que decoración.** El producto y el precio son lo importante; la interfaz no compite con ellos.
-2. **Coherencia por tokens.** Ningún componente usa colores de la paleta (`bg-indigo-600`); todos usan tokens semánticos (`bg-primary`). Cambiar la marca debe ser tocar un solo archivo.
-3. **Accesible por defecto.** Cumplimos WCAG 2.2 AA desde el primer componente, no como una tarea posterior.
-4. **Mobile first.** Se diseña primero para 360 px y se amplía hacia arriba.
+1. **El precio manda.** El precio más barato siempre es lo más visible de la pantalla.
+2. **Una cosa cada vez.** Los formularios largos se dividen en pasos cortos (el planificador es un asistente).
+3. **Siempre con algo útil.** Los valores por defecto (2 personas, 7 días, comida y cena) permiten obtener un resultado con un solo toque.
+4. **Coherencia por tokens.** Ningún componente usa colores de la paleta directamente. Cambiar la marca es tocar un solo archivo.
+5. **Accesible por defecto.** WCAG 2.2 AA: contraste, foco visible, áreas táctiles grandes y que todo funcione con teclado.
+6. **Mobile first.** Se diseña para 360 px y se amplía hacia arriba.
 
 ## 2. Color
 
-Siempre se usa el **token**, nunca el valor.
-
 ### Marca
-| Token | Valor actual | Uso |
+| Token | Valor | Uso |
 |---|---|---|
-| `primary` | indigo-600 | Acción principal, enlaces, foco |
-| `primary-hover` | indigo-700 | Hover/pressed de la acción principal |
-| `primary-soft` | indigo-50 | Fondos de selección, destacados suaves |
-| `on-primary` | white | Texto sobre `primary` |
+| `primary` | emerald-700 | Botones principales, enlaces, pestaña activa |
+| `primary-hover` | emerald-800 | Hover y pulsado |
+| `primary-soft` | emerald-50 | Fondos seleccionados, chips activos |
+| `on-primary` | white | Texto sobre `primary` (contraste 5.5:1) |
+| `accent` | amber-300 | Etiqueta "Más barato", destacados de ahorro |
+| `accent-soft` | amber-50 | Fondo de la oferta ganadora |
+| `on-accent` | stone-900 | Texto sobre `accent` |
 
 ### Superficies y texto
-| Token | Valor actual | Uso |
+| Token | Valor | Uso |
 |---|---|---|
-| `surface` | white | Fondo de página y tarjetas |
-| `surface-muted` | slate-50 | Secciones alternas, fondos de inputs deshabilitados |
-| `border` | slate-200 | Bordes y separadores |
-| `fg` | slate-900 | Texto principal |
-| `fg-muted` | slate-600 | Texto secundario, ayudas, metadatos |
+| `canvas` | #fffaf3 (crema) | Fondo de la página: más cálido que el blanco |
+| `surface` | white | Tarjetas |
+| `surface-muted` | stone-100 | Zonas secundarias, inputs deshabilitados |
+| `border` | stone-200 | Bordes y separadores |
+| `fg` | stone-800 | Texto principal |
+| `fg-muted` | stone-600 | Texto secundario |
 
 ### Estados
 Siempre en pareja: fondo `*-soft` con texto del color base.
 
 | Estado | Texto | Fondo | Uso |
 |---|---|---|---|
-| Éxito | `success` (emerald-800) | `success-soft` (emerald-100) | Operación correcta, en stock |
-| Aviso | `warning` (amber-800) | `warning-soft` (amber-100) | Pocas unidades, acción requerida |
-| Error | `danger` (red-800) | `danger-soft` (red-100) | Errores, sin stock, acciones destructivas |
-| Neutro | `neutral` (slate-600) | `neutral-soft` (slate-100) | Cargando, información sin carga emocional |
+| Éxito | `success` | `success-soft` | Dentro de presupuesto, operación correcta |
+| Aviso | `warning` | `warning-soft` | Te pasas un poco del presupuesto, datos de ejemplo |
+| Error | `danger` | `danger-soft` | Errores, fuera de presupuesto |
+| Neutro | `neutral` | `neutral-soft` | Cargando, información |
 
-El color nunca es el único indicador: cada estado lleva también un texto (o un icono con etiqueta accesible).
+### Supermercados
+Cada cadena tiene un color para reconocerla de un vistazo: `store-mercadona` (teal-700), `store-carrefour` (blue-700) y `store-dia` (rose-700). Se usan en el punto o la inicial junto al nombre, **siempre acompañados del nombre escrito**. No se usan logotipos ni se imita la identidad de marca de las cadenas.
+
+El color nunca es el único indicador: cada estado lleva también texto o icono.
 
 ## 3. Tipografía
 
-- **Familia:** `font-sans` → pila del sistema (provisional).
-- **Escala** (utilidades de Tailwind):
+- **Familia:** **Nunito** (variable, autoalojada con `@fontsource-variable/nunito`): redondeada, cercana y muy legible en móvil.
+- **Tamaño mínimo:** 16 px (`text-base`) en el texto de lectura. `text-sm` solo en metadatos y etiquetas.
 
 | Rol | Clase | Uso |
 |---|---|---|
-| Display | `text-4xl font-bold tracking-tight` | Título de la página de inicio |
-| H1 | `text-3xl font-bold tracking-tight` | Título de página |
-| H2 | `text-2xl font-semibold` | Secciones |
-| H3 | `text-lg font-semibold` | Tarjetas, subsecciones |
+| Display | `text-3xl sm:text-4xl font-extrabold tracking-tight` | Saludo de la portada |
+| H1 | `text-2xl sm:text-3xl font-extrabold` | Título de página |
+| H2 | `text-xl font-bold` | Secciones |
+| H3 | `text-lg font-bold` | Tarjetas |
 | Cuerpo | `text-base` | Texto general |
-| Pequeño | `text-sm` | Metadatos, badges, ayudas |
+| Pequeño | `text-sm` | Metadatos, chips, etiquetas |
+| Precio | `font-extrabold tabular-nums` | Todos los precios |
 
-- Solo hay un `h1` por página y no se saltan niveles de encabezado.
-- Precios: `font-semibold tabular-nums`.
+Solo hay un `h1` por página y no se saltan niveles de encabezado.
 
-## 4. Espaciado, forma y layout
+## 4. Iconos
 
-- **Espaciado:** escala de Tailwind (múltiplos de 4 px). Valores preferidos: `gap-2`, `gap-4`, `p-4`, `p-8`, `gap-8`.
-- **Radios:** `rounded-md` en inputs y botones, `rounded-lg` en tarjetas y `rounded-full` en badges y avatares.
-- **Sombras:** solo `shadow-sm` (tarjetas) y `shadow-lg` (menús, modales).
-- **Contenedores:** `max-w-3xl` para contenido de lectura y `max-w-7xl` para listados y catálogo. Siempre `mx-auto` y padding horizontal `px-4 sm:px-8`.
-- **Breakpoints:** los de Tailwind (`sm` 640, `md` 768, `lg` 1024, `xl` 1280).
+- **Nunca emojis.** Todos los iconos son **SVG de [Lucide](https://lucide.dev)** (`lucide-react`, licencia ISC).
+- Se usan solo a través del componente `Icon` (`views/components/ui/Icon.tsx`), que recibe el nombre del icono (`"carrot"`, `"fish"`…). La base de datos guarda ese nombre en la columna `icon` de categorías, productos y recetas. Si el nombre no es conocido, se muestra `package`.
+- **Tamaños:** 20 px en línea con texto, 24 px en navegación y botones, y 32–40 px dentro de un círculo `primary-soft` como "avatar" de productos y recetas.
+- Trazo de 2 px (el de Lucide por defecto) y `currentColor`, para que hereden el color del texto.
+- Los iconos decorativos llevan `aria-hidden`. Si un icono es el único contenido de un botón, el botón lleva `aria-label`.
 
-## 5. Componentes
+## 5. Espaciado, forma y layout
 
-Cada componente aparece aquí con su ruta, sus variantes y sus reglas. Un componente nuevo se documenta en la misma PR en que se crea.
+- **Radios:** `rounded-card` (20 px) en tarjetas, `rounded-2xl` en botones e inputs y `rounded-full` en chips y badges.
+- **Sombra:** `shadow-card` (suave y cálida) en tarjetas. Nada de sombras duras.
+- **Espaciado:** escala de Tailwind. Tarjetas con `p-4` (móvil) / `p-6`, separación entre bloques `gap-4` / `gap-6`.
+- **Contenedor:** `max-w-5xl mx-auto px-4`.
+- **Navegación:**
+  - **Móvil:** barra inferior fija con 5 pestañas (Inicio, Comparar, Planificar, Recetas, Perfil), cada una con icono y texto. El contenido deja `pb-24` para no quedar tapado.
+  - **Escritorio (`md`+):** cabecera superior con el logo y las mismas 5 secciones.
 
-### Badge de estado
-`views/components/HealthBadge.tsx` (por ahora específico del estado de la API; se generalizará a `Badge` cuando haya un segundo uso).
+## 6. Componentes
 
-- **Forma:** `inline-flex rounded-full px-3 py-1 text-sm font-medium`.
-- **Variantes:** neutro (cargando), éxito y error, con los pares de color de la sección 2.
-- **Accesibilidad:** `role="status"`, para que los lectores de pantalla anuncien los cambios.
-- **Texto:** frase corta y sin punto final. Ejemplos: "API operativa · v0.1.0", "API no disponible", "Comprobando API…".
+Un componente nuevo se documenta aquí en el mismo commit en que se crea.
 
-### Pendientes de diseñar
-Button (primario, secundario, destructivo, enlace), Input y Field, ProductCard, Header y navegación, Footer, Modal y Toast. Se documentan aquí cuando los necesite una spec.
+### Básicos (`views/components/ui/`)
+| Componente | Variantes y reglas |
+|---|---|
+| **Button** | `primary` (relleno verde), `secondary` (borde), `ghost` (solo texto). Alto mínimo 48 px, `rounded-2xl`, `font-bold`. Siempre empieza por un verbo. |
+| **Icon** | Envoltorio de Lucide por nombre (sección 4). |
+| **Card** | `bg-surface rounded-card shadow-card`. Contenedor de casi todo. |
+| **Chip** | Opción conmutable (`aria-pressed`). Inactivo: borde. Activo: `primary-soft` con borde `primary` y ✓. Se usa en dietas, comidas y categorías. |
+| **Stepper** | Número con botones − y + de 48 px (personas, días). Texto grande en el centro. |
+| **TextField** | Etiqueta siempre visible encima (nunca solo placeholder), `rounded-2xl`, alto 48 px, error debajo en `danger`. |
+| **Badge** | Píldora pequeña de estado (ver la paleta de estados). `role="status"` si anuncia un cambio. |
+| **StoreTag** | Punto de color de la cadena + nombre. |
+| **Price** | Formatea céntimos a `1,25 €` (formato español). Variante grande para totales. |
+| **Notice** | Aviso en caja (`warning-soft`/`neutral-soft`) con icono. Se usa para "precios de ejemplo". |
+| **EmptyState** | Icono grande en círculo suave + frase + acción. Ninguna lista vacía se queda en blanco. |
 
-## 6. Interacción y accesibilidad
+### De producto
+| Componente | Descripción |
+|---|---|
+| **ProductCard** | Icono + nombre + lista de precios por supermercado ordenada. La fila más barata lleva fondo `accent-soft` y la etiqueta "Más barato" (`accent`). Muestra también el precio por kilo/litro. |
+| **RecipeCard** | Icono grande, nombre, minutos y dificultad, y etiquetas de dieta. |
+| **PlanSummary** | Total grande, coste por persona y día, estado del presupuesto y ahorro. |
+| **ShoppingList** | Lista agrupada por supermercado, con casillas para ir marcando lo comprado. |
+| **HealthBadge** | Estado de la API (página técnica). |
 
-- **Foco visible siempre:** `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`. Nunca `outline-none` sin alternativa.
-- **Contraste:** mínimo 4.5:1 en texto normal y 3:1 en texto grande y en elementos de interfaz. Las parejas de la sección 2 ya lo cumplen.
-- **Áreas táctiles:** mínimo 44×44 px en móvil.
-- **Estados de carga:** se usa texto o *skeleton*, nunca una pantalla vacía. Los errores se muestran donde ocurren, con un mensaje que diga qué hacer.
+## 7. Interacción y accesibilidad
+
+- **Foco visible siempre:** contorno de 3 px `primary` (global en `global.css`).
+- **Contraste:** mínimo 4.5:1 en texto y 3:1 en elementos de interfaz.
+- **Áreas táctiles:** mínimo 48×48 px.
+- **Carga:** *skeletons* con la forma del contenido, nunca una pantalla en blanco. Los botones que envían muestran "Calculando…" y quedan deshabilitados.
+- **Errores:** junto a donde ocurren, en lenguaje llano y con una acción para resolverlos ("Revisa tu conexión y vuelve a intentarlo").
 - **Movimiento:** transiciones de 150–200 ms y se respeta `motion-reduce:`.
-- **Interactividad:** las páginas son HTML estático de Astro y solo se hidratan las islas que lo necesitan (`client:load` si se ve al cargar, `client:visible` si está más abajo).
+- **Interactividad:** las páginas son HTML estático de Astro; solo se hidratan las islas necesarias.
 
-## 7. Tono y textos
+## 8. Tono y textos
 
-- Idioma: español, tuteando al usuario.
-- Directo y breve. Los botones empiezan por un verbo ("Añadir al carrito", no "Carrito").
-- Los mensajes de error dicen qué pasó y qué hacer, sin códigos técnicos.
+- Español, **tuteo**, cercano y positivo: "¡Ahorras 12,40 €!", "Vamos a planificar tu semana".
+- Frases cortas. Los botones empiezan por un verbo: "Buscar", "Crear mi plan", "Guardar plan".
+- Nada de jerga: "precio por kilo", "lo más barato", "te sobran 5 €".
+- Los iconos ayudan a reconocer (leche para lácteos, zanahoria para verduras, carrito para la compra), pero nunca sustituyen al texto.
+- Los errores no culpan: "No hemos podido cargar los precios", no "Error 500".
 
 ## Decisiones abiertas
 
-| Tema | Opciones | Estado |
-|---|---|---|
-| Color de marca | indigo provisional | Pendiente |
-| Tipografía | Sistema / Inter / otra | Pendiente |
-| Modo oscuro | Sí (tokens ya preparados) / No | Pendiente |
-| Iconos | Lucide / Heroicons | Pendiente |
+| Tema | Estado |
+|---|---|
+| Modo oscuro | Pendiente (los tokens ya lo permiten) |
+| Ilustraciones propias | Pendiente: de momento, iconos Lucide |
+| Logotipo | Pendiente: de momento, el wordmark "ShopIO" con el icono de cesta |
 
 ## Historial
 | Fecha | Cambio |
 |---|---|
 | 2026-12-21 | Versión inicial: tokens de color y tipografía, Badge de estado |
+| 2026-12-21 | Identidad amigable y familiar: público objetivo, verde albahaca + acento amarillo, fondo crema, Nunito, navegación inferior y catálogo de componentes |
+| 2026-12-21 | Iconos SVG de Lucide en lugar de emojis |

@@ -8,6 +8,12 @@ Las specs son la **documentación viva** del comportamiento de ShopIO. Cada arch
 |---|---|---|---|
 | Plataforma | [salud-api](plataforma/salud-api.md) | Endpoint de salud, formato de errores, indicador de estado en la web | Implementada |
 | Plataforma | [despliegue](plataforma/despliegue.md) | Imagen Docker única, Coolify, migraciones al arrancar | Implementada |
+| Catálogo | [productos-y-precios](catalogo/productos-y-precios.md) | Supermercados, categorías, productos genéricos, ofertas, datos de ejemplo | Implementada (datos de ejemplo) |
+| Comparador | [busqueda](comparador/busqueda.md) | Buscar productos y comparar precios entre cadenas | Implementada |
+| Recetas | [recetario](recetas/recetario.md) | Recetas con ingredientes, dietas y alérgenos calculados, licencias | Implementada |
+| Planificador | [plan-semanal](planificador/plan-semanal.md) | Menú + lista de la compra por presupuesto, personas, días y comidas | Implementada |
+| Usuarios | [cuenta](usuarios/cuenta.md) | Registro, login, tokens bearer con refresco | Implementada |
+| Usuarios | [perfil-y-preferencias](usuarios/perfil-y-preferencias.md) | Perfil, preferencias y planes guardados | Implementada |
 
 **Secciones previstas** (se crean cuando llegue su primera spec; detalle en [`CONTEXT.md`](../CONTEXT.md) §8): `supermercados/` (adaptadores por cadena y actualización de precios), `catalogo/` (productos, emparejamiento entre cadenas y búsqueda), `comparador/`, `recetas/` (recetas, importación con licencia, raciones), `planificador/` (plan por presupuesto, personas, días y comidas) y `usuarios/` (cuenta, autenticación, preferencias y código postal).
 
