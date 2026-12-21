@@ -2,7 +2,9 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-ShopIO es un monorepo: `apps/web` (Astro + React + Tailwind v4, TypeScript) y `apps/api` (Rust, Axum + SQLx + PostgreSQL). Responde al usuario en español.
+ShopIO es una aplicación que compara precios de supermercados en España y genera planes de compra con recetas según presupuesto, personas y días. Lee `CONTEXT.md` para entender el producto, su glosario y las decisiones abiertas antes de diseñar cualquier funcionalidad.
+
+Es un monorepo: `apps/web` (Astro + React + Tailwind v4, TypeScript) y `apps/api` (Rust, Axum + SQLx + PostgreSQL). Responde al usuario en español.
 
 ## Comandos
 

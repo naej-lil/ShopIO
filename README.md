@@ -1,5 +1,7 @@
 # ShopIO
 
+Compara precios de supermercados en España y crea planes de compra con recetas según presupuesto, personas y días. Contexto completo en [`CONTEXT.md`](CONTEXT.md).
+
 Monorepo: frontend Astro + React + Tailwind (TypeScript) y API en Rust (Axum + SQLx + PostgreSQL), con arquitectura MVC en ambos lados.
 
 ## Requisitos
