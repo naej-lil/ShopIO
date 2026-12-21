@@ -1,1 +1,35 @@
 @import 'tailwindcss';
+
+/*
+ * Tokens de diseño de ShopIO. Fuente de verdad: DESIGN.md.
+ * Los componentes usan SOLO estos tokens semánticos (bg-surface, text-fg, bg-primary…),
+ * nunca colores de la paleta directamente (bg-indigo-600, text-slate-900…).
+ */
+@theme {
+  /* Marca */
+  --color-primary: var(--color-indigo-600);
+  --color-primary-hover: var(--color-indigo-700);
+  --color-primary-soft: var(--color-indigo-50);
+  --color-on-primary: var(--color-white);
+
+  /* Superficies y texto */
+  --color-surface: var(--color-white);
+  --color-surface-muted: var(--color-slate-50);
+  --color-border: var(--color-slate-200);
+  --color-fg: var(--color-slate-900);
+  --color-fg-muted: var(--color-slate-600);
+
+  /* Estados (par fondo suave + texto) */
+  --color-success: var(--color-emerald-800);
+  --color-success-soft: var(--color-emerald-100);
+  --color-warning: var(--color-amber-800);
+  --color-warning-soft: var(--color-amber-100);
+  --color-danger: var(--color-red-800);
+  --color-danger-soft: var(--color-red-100);
+  --color-neutral: var(--color-slate-600);
+  --color-neutral-soft: var(--color-slate-100);
+
+  /* Tipografía */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

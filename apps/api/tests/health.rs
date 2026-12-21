@@ -1,4 +1,4 @@
-//! Spec 001 — Health check (CA1, CA2).
+//! Spec plataforma/salud-api — CA1, CA2.
 
 use api::{app, state::AppState};
 use axum::{
