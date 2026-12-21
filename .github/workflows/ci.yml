@@ -1,28 +1,15 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [dev, main]
   push:
     branches: [dev, main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  # Solo dev puede fusionarse en main.
-  branch-policy:
-    if: github.event_name == 'pull_request' && github.base_ref == 'main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Solo se aceptan PRs dev → main
-        run: |
-          if [ "${{ github.head_ref }}" != "dev" ]; then
-            echo "::error::Las PRs a main deben venir de dev (recibido: ${{ github.head_ref }})"
-            exit 1
-          fi
-
   api:
     runs-on: ubuntu-latest
     services:

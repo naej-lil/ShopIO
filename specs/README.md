@@ -28,16 +28,16 @@ Si una spec crece demasiado (más de unos 15 criterios), se divide en dos dentro
 ### 3. Orden y nombres
 - `specs/<sección>/<capacidad>.md`, en minúsculas, con guiones y en español. Ejemplo: `catalogo/busqueda.md`.
 - Toda spec aparece en el índice de este archivo.
-- Los criterios se numeran `CA1`, `CA2`… y **nunca se renumeran**. Si un criterio se elimina, se marca ~~tachado~~ con la fecha, para que los tests y PRs antiguos sigan teniendo sentido.
+- Los criterios se numeran `CA1`, `CA2`… y **nunca se renumeran**. Si un criterio se elimina, se marca ~~tachado~~ con la fecha, para que los tests y commits antiguos sigan teniendo sentido.
 - Para referirse a un criterio se usa `<sección>/<capacidad>#CAn`. Ejemplo: `plataforma/salud-api#CA3`.
 
 ### 4. Ciclo de cambio
 1. Leer la spec (regla 1) y editarla o crearla. Estado: `En cambio`.
 2. TDD: test en rojo → implementación → verde → refactor. Cada test lleva un comentario con el criterio que cubre.
 3. Actualizar la tabla de trazabilidad y el *Historial*. Estado: `Implementada`.
-4. La spec va en la misma PR que el código.
+4. La spec va en el mismo commit que el código.
 
-Ramas: `feat/<sección>-<capacidad>`, `fix/<sección>-<capacidad>`, `docs/…`.
+Se trabaja directamente en `dev` (ver `CLAUDE.md`). En los commits se indica la spec: `feat(catalogo/busqueda): …`.
 
 ## Plantilla
 

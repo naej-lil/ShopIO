@@ -22,4 +22,4 @@ pnpm dev:web   # http://localhost:4321
 
 SDD + TDD: el comportamiento está documentado por secciones en [`specs/`](specs/README.md) y el diseño visual en [`DESIGN.md`](DESIGN.md). Cada cambio empieza leyendo y actualizando la spec relacionada, después tests en rojo y luego la implementación.
 
-Ramas: `main` (producción) ← `dev` (integración) ← `feat/NNN-…`, `fix/…`. Siempre se trabaja desde `dev`, mediante PR y con el CI en verde.
+Ramas: `main` (producción) y `dev` (desarrollo). Se trabaja directamente en `dev` y `main` se actualiza por fast-forward desde `dev` cuando el CI está en verde.
